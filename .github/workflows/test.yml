@@ -30,3 +30,9 @@ jobs:
       java_version: '25'
       gradle_test: benchmark
       gradle_args: --continue
+
+  promote:
+    needs: [test, benchmarks]
+    uses: intisy/workflows/.github/workflows/promote.yml@main
+    permissions:
+      contents: write
