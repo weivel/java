@@ -7,8 +7,9 @@ permissions:
 
 jobs:
   test:
-    uses: intisy/workflows/.github/workflows/test.yml@main
+    uses: naula/workflows/.github/workflows/test.yml@main
     with:
+      naula_ref: 93491b06791c361ff768f234658f532dec3922da
       toolchains: gradle cmake
       runners: '["ubuntu-latest","windows-latest","macos-latest"]'
       cmake_version: '4.4.4'
@@ -19,8 +20,9 @@ jobs:
       gradle_test: check
 
   benchmarks:
-    uses: intisy/workflows/.github/workflows/test.yml@main
+    uses: naula/workflows/.github/workflows/test.yml@main
     with:
+      naula_ref: 93491b06791c361ff768f234658f532dec3922da
       toolchains: gradle cmake
       runners: '["ubuntu-latest","windows-latest","macos-latest"]'
       cmake_version: '4.4.4'
