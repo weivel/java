@@ -60,7 +60,7 @@ public final class Layout {
      */
     static long requireAddressSize(long size) {
         if (size != ADDRESS.byteSize()) {
-            throw new IllegalStateException("weivel/java needs a 64-bit JVM: this one's addresses are " + size
+            throw new IllegalStateException("weivel for Java needs a 64-bit JVM: this one's addresses are " + size
                     + " bytes, and the core's structs are laid out for 8");
         }
         return size;
