@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "name": "java",
   "description": "The Java language implementation of weivel: it loads the C core its caller names through the foreign function interface and runs plugins written in Java, deciding nothing itself.",
   "topics": [
@@ -11,23 +11,38 @@
       "at": [
         "github:1426141679"
       ],
-      "version": 1,
-      "pinned": "S-47"
+      "standards": [
+        {
+          "name": "kit",
+          "version": 1,
+          "pinned": "S-47"
+        }
+      ]
     },
     {
       "id": "git:48f4f179323bba14d0bbde60183da7c9d50acdbb",
       "at": [
         "github:1455223370"
       ],
-      "version": 1,
-      "pinned": "S-47"
+      "standards": [
+        {
+          "name": "core",
+          "version": 1,
+          "pinned": "S-47"
+        }
+      ]
     },
     {
       "id": "git:d343862b1b1c21340122e4cc3c30793431ffad22",
       "at": [
         "github:1456093642"
       ],
-      "version": 1
+      "standards": [
+        {
+          "name": "standard",
+          "version": 1
+        }
+      ]
     }
   ],
   "dependencies": [
