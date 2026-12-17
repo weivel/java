@@ -61,7 +61,8 @@
         "github:1456093642"
       ],
       "commit": "34e3a06f99d3d3bec040d19f53cf365cf2cfa2d6",
-      "path": "siblings/standard"
+      "path": "siblings/standard",
+      "pinned": "S-102"
     },
     {
       "id": "git:8f2dedf283e6b152c703cce2dff8e6bb30f589ba",
