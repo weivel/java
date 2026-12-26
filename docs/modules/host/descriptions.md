@@ -46,9 +46,10 @@ is the same for a bound definition as for any other, in [libraries.md](libraries
 - **Blocking is read and not acted on.** `BoundDefinition.blockingOperations` lists the operations the description
   marks `blocking`, and this binding calls every operation, those included, on the calling thread.
 - **Outcomes are values.** A call answers `DescribedAnswer.Answered` with each answer by name, a NULL pointer, a NULL
-  handle and a value of kind NONE left out; `None`; `Refused` with the provider's `detail` and `fix`; `Failed` with any
-  other status; or `Unloaded` once the binary has closed. A holder still holding a definition after the unload calls it
-  while the binary stays open, as a holding outlives the unload.
+  handle and a value of kind NONE left out; `None`; `Refused` with the provider's `detail` and `fix`; `OutcomeUnknown`
+  for a call that may have been carried out, never to be taken for a refusal; `Failed` with any other status; or
+  `Unloaded` once the binary has closed. A holder still holding a definition after the unload calls it while the binary
+  stays open, as a holding outlives the unload.
 - **A handle is an object.** A handle answer is a `DescribedHandle` its holder frees with `release()`, once; handed
   back as an input it must be a live handle of the same library and type. The unload releases every handle still held,
   while the binary is still open.

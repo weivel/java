@@ -15,6 +15,8 @@ public final class CoreConstants {
     public static final int STATUS_REFUSED = 3;
     /** {@code WEIVEL_STATUS_OUT_OF_MEMORY}. */
     public static final int STATUS_OUT_OF_MEMORY = 4;
+    /** {@code WEIVEL_STATUS_OUTCOME_UNKNOWN}. */
+    public static final int STATUS_OUTCOME_UNKNOWN = 5;
 
     /** {@code WEIVEL_LOG_DEBUG}. */
     public static final int LOG_DEBUG = 1;

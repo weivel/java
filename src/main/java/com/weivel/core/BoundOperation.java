@@ -200,6 +200,9 @@ public final class BoundOperation {
                     }
                 }
             }
+            if (status == CoreConstants.STATUS_OUTCOME_UNKNOWN) {
+                return new DescribedAnswer.OutcomeUnknown();
+            }
             return new DescribedAnswer.Failed(status);
         } catch (RuntimeException | Error failed) {
             call.releaseMadeHandles();

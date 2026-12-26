@@ -7,9 +7,9 @@ import java.util.Optional;
 
 /**
  * What one call of a described operation answered: its answers on OK, NONE, a refusal with the provider's own texts,
- * any other status, or that the library's binary was closed before the call, so nothing was called. Each case is a
- * final nested class. Every answer was copied into Java values and released before the call answered, but one carrying
- * a definition, which lives until {@link Answered#release()}.
+ * that nobody can say whether it was carried out, any other status, or that the library's binary was closed before the
+ * call, so nothing was called. Each case is a final nested class. Every answer was copied into Java values and released
+ * before the call answered, but one carrying a definition, which lives until {@link Answered#release()}.
  */
 public abstract class DescribedAnswer {
     private DescribedAnswer() {
@@ -122,6 +122,20 @@ public abstract class DescribedAnswer {
         @Override
         public String toString() {
             return "Refused[detail=" + detail + ", fix=" + fix + "]";
+        }
+    }
+
+    /**
+     * {@code WEIVEL_STATUS_OUTCOME_UNKNOWN}: the call may have been carried out, since it left for another program and
+     * no usable answer came back. Its caller asks before it does the work again; a refused call did nothing.
+     */
+    public static final class OutcomeUnknown extends DescribedAnswer {
+        OutcomeUnknown() {
+        }
+
+        @Override
+        public String toString() {
+            return "OutcomeUnknown";
         }
     }
 

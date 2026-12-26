@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.sun.jna.Callback;
+import com.sun.jna.CallbackReference;
+import com.sun.jna.Pointer;
 import com.weivel.host.LibraryDeclaration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -157,6 +160,31 @@ class DescribedBindingTest {
                 assertThrows(UnsupportedOperationException.class, () -> holed.call("halve",
                         Collections.singletonMap("number", 1.0)));
                 assertEquals(2L, answered(holed.call("grow", Collections.singletonMap("amount", 1L))));
+            } finally {
+                mirror.access.free(copy);
+            }
+        }
+    }
+
+    /** Answers a call as a stand-in does whose connection ended after the call left. */
+    interface LosesItsAnswer extends Callback {
+        int invoke(Pointer context, Pointer key, Pointer found, Pointer refusal);
+    }
+
+    @Test
+    void aCallWhoseOutcomeNobodyKnowsIsToldApartFromARefusal() {
+        LosesItsAnswer losing = (context, key, found, refusal) -> CoreConstants.STATUS_OUTCOME_UNKNOWN;
+        try (Opened mirror = Opened.service(0)) {
+            long copy = mirror.copiedDefinition(0, Optional.<String>empty());
+            try {
+                mirror.access.putLong(copy, mirror.description.operation("find").get().offset(),
+                        Pointer.nativeValue(CallbackReference.getFunctionPointer(losing)));
+                BoundDefinition crossing = mirror.bindAt(mirror.description, copy);
+
+                assertInstanceOf(DescribedAnswer.OutcomeUnknown.class, crossing.call("find",
+                        Collections.singletonMap("key", "refuse")));
+                assertInstanceOf(DescribedAnswer.Refused.class, mirror.bind(mirror.description).call("find",
+                        Collections.singletonMap("key", "refuse")));
             } finally {
                 mirror.access.free(copy);
             }

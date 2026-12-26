@@ -262,6 +262,8 @@ final class DescriptionRun {
             call.put("status", "refused");
             call.put("detail", refused.detail().isPresent() ? refused.detail().get() : StandardJson.NULL);
             call.put("fix", refused.fix().isPresent() ? refused.fix().get() : StandardJson.NULL);
+        } else if (answer instanceof DescribedAnswer.OutcomeUnknown) {
+            call.put("status", "outcome_unknown");
         } else if (answer instanceof DescribedAnswer.Failed) {
             call.put("status", statusName(((DescribedAnswer.Failed) answer).status()));
         } else {
